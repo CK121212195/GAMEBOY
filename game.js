@@ -1322,7 +1322,7 @@ $('mineBtn').addEventListener('click', () => {
   save(); refreshUI();
 });
 $('copyLn').addEventListener('click', () => {
-  const t = 'brashridge65@walletofsatoshi.com';
+  const t = 'kotokoto@walletofsatoshi.com';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('⚡ コピーしました。ありがとう🙏'), () => toast(t));
 });
 

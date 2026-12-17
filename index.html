@@ -1,140 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Satoshi Claw — 手描きクリプトUFOキャッチャー</title>
-<meta name="description" content="手描き風アイソメトリックのビットコイン／クリプトUFOキャッチャー。ぬいぐるみをつかんで、HODLか利確か。">
-<meta name="theme-color" content="#eeeae2">
-<meta property="og:title" content="Satoshi Claw — 手描きクリプトUFOキャッチャー">
-<meta property="og:description" content="₿ Ξ ◎ Ð … クリプトぬいぐるみをつかみ取れ。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23f2a2b8' stroke='%232a221e' stroke-width='6'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%232a221e' font-family='monospace' font-weight='bold'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=M+PLUS+1+Code:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satoshi Claw は引っ越しました — SATS CLAW｜ビットコインのおもちゃばこ</title>
+<meta name="description" content="Satoshi Claw は「ビットコインのおもちゃばこ」に引っ越して、3D の SATS CLAW になりました。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://satoshi-catcher.pages.dev/claw/">
+<meta http-equiv="refresh" content="4;url=https://satoshi-catcher.pages.dev/claw/">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 50% 30%,#241a52,#070a16 70%);color:#EAF0FF;text-align:center;
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.8}
+.card{max-width:520px}
+.ico{font-size:44px}
+h1{font-size:22px;margin:6px 0 10px}
+p{color:#C6D0F2;margin:8px 0;word-break:keep-all;overflow-wrap:anywhere}
+a.go{display:inline-block;margin-top:14px;padding:14px 28px;border-radius:999px;background:#F7931A;color:#2A1700;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #A85A00}
+small{display:block;margin-top:16px;color:#8A96BA;font-size:12px;line-height:1.7}
+</style>
 </head>
 <body>
-
-<div class="ticker" aria-label="マーケット"><div class="ticker-track" id="ticker"></div></div>
-
-<main class="page">
-  <section class="figure" id="figure">
-    <div class="fig-left">
-      <p class="caption">Fig. 21 — <b>Satoshi Claw</b></p>
-      <div class="pill-col">
-        <button class="pill" id="coinBtn">Insert coin <small>100 sats</small></button>
-        <button class="pill" id="takeBtn">Take the prize <span class="dot" id="trayDot" hidden></span></button>
-        <button class="pill" id="resetBtn">Start over</button>
-      </div>
-      <div class="pad" id="pad">
-        <div class="dpad">
-          <button class="key up" data-dir="up" aria-label="奥へ">▲</button>
-          <button class="key left" data-dir="left" aria-label="左へ">◀</button>
-          <span class="key mid" id="padMid">○</span>
-          <button class="key right" data-dir="right" aria-label="右へ">▶</button>
-          <button class="key down" data-dir="down" aria-label="手前へ">▼</button>
-        </div>
-        <button class="drop" id="dropBtn"><b>DROP</b><small>SPACE</small></button>
-      </div>
-      <p class="timer" id="timer">&nbsp;</p>
-    </div>
-
-    <div class="stage" id="stage">
-      <canvas id="game" aria-label="UFOキャッチャーの図"></canvas>
-      <div class="zoom">
-        <button id="zoomOut" aria-label="縮小">−</button>
-        <span id="zoomVal">100%</span>
-        <button id="zoomIn" aria-label="拡大">+</button>
-      </div>
-    </div>
-
-    <div class="fig-right">
-      <div class="pill-row">
-        <button class="pill toggle" id="seeBtn" aria-pressed="false">See-through</button>
-        <button class="pill toggle" id="labelBtn" aria-pressed="false">Labels</button>
-      </div>
-      <dl class="stats">
-        <dt>SATS</dt><dd id="sats">0</dd>
-        <dt>PRIZES WON</dt><dd id="won">0</dd>
-        <dt>HODL GAUGE</dt><dd class="gauge"><span id="pity"></span></dd>
-        <dt>NEXT HALVING</dt><dd class="small" id="halving">21</dd>
-      </dl>
-      <p class="fever" id="fever" hidden>BULL RUN ×<span id="feverLeft">3</span></p>
-    </div>
-
-    <div class="fig-bottom">
-      <label class="ctl">
-        <span class="ctl-lbl">HAND-DRAWN WOBBLE</span>
-        <input type="range" id="wobble" min="0" max="100" value="45">
-      </label>
-      <div class="ctl">
-        <span class="ctl-lbl">COLOUR</span>
-        <div class="swatches" id="swatches"></div>
-      </div>
-      <div class="ctl">
-        <span class="ctl-lbl">VIEW</span>
-        <div class="pill-row">
-          <button class="pill" id="frontBtn">Front view</button>
-          <button class="pill toggle" id="spinBtn" aria-pressed="false">Turntable</button>
-        </div>
-      </div>
-    </div>
-    <p class="made">SATOSHI CLAW · HAND-DRAWN EDITION <button class="mute" id="soundBtn" aria-label="サウンド切替">SOUND ON</button></p>
-  </section>
-
-  <section class="sheet" id="shelfSec">
-    <div class="sheet-head">
-      <p class="caption">Fig. 22 — <b>HODL shelf</b> <span class="muted" id="dexStat"></span></p>
-      <p class="muted" id="shelfTotal"></p>
-    </div>
-    <div class="shelf" id="shelf"></div>
-  </section>
-
-  <section class="sheet two">
-    <div class="mine">
-      <p class="caption">Fig. 23 — <b>Proof of Work</b></p>
-      <p class="muted">satsが尽きたら手で採掘。クリックするたびにハッシュを計算し、ブロックを見つけると <b>+100 sats</b>。</p>
-      <button class="pill big" id="mineBtn">⛏ Hash!</button>
-      <div class="bar"><span id="mineBar"></span></div>
-      <code class="hash" id="mineHash">0000000000000000…</code>
-    </div>
-    <div class="howto">
-      <p class="caption">How to play</p>
-      <ol>
-        <li><b>Insert coin</b>（100 sats）でスタート。</li>
-        <li><kbd>▲▼◀▶</kbd> または矢印キー／WASDで、アームを前後左右に動かす（20秒）。</li>
-        <li><b>DROP</b>（Space）でアームが降りてつかむ。景品口に落ちたらGET！</li>
-        <li><b>Take the prize</b> で取り出し。<b>HODL</b>して棚に飾るか、相場で<b>利確</b>するか。</li>
-        <li>ハズレると <b>HODL GAUGE</b> が溜まり、満タンで確定キャッチ。21プレイごとの<b>ハルビング</b>で3回アーム強化。</li>
-      </ol>
-    </div>
-  </section>
-
-  <footer>
-    <p>※ ゲーム内のsatsは架空のポイントです。実際のお金・暗号資産は一切使いません／もらえません。ティッカーのニュースはすべてフィクションです。</p>
-    <p>⚡ Value for Value — 楽しかったら本物のsatsで応援を：<span class="ln">brashridge65@walletofsatoshi.com</span> <button class="mini" id="copyLn">copy</button></p>
-  </footer>
+<main class="card">
+  <div class="ico" aria-hidden="true">🚚</div>
+  <h1>Satoshi Claw は引っ越しました</h1>
+  <p>「ビットコインのおもちゃばこ」で、3D の <b>SATS CLAW（サッツクロー）</b> になりました。<br><span lang="en">Satoshi Claw has moved to the Bitcoin Toybox and is now <b>SATS CLAW</b>, in 3D.</span></p>
+  
+  <a class="go" id="go" href="https://satoshi-catcher.pages.dev/claw/">新しいページへ / Go to the new page →</a>
+  <small>この端末に保存された前の記録は、新しいページには引きつげません。<br>Progress saved on this device for the old page doesn't carry over.</small>
 </main>
-
-<div class="modal" id="winModal" hidden>
-  <div class="card" id="winCard">
-    <p class="caption" id="winFig">Fig. — GET!</p>
-    <span class="new" id="winNew" hidden>NEW</span>
-    <canvas id="winIcon" width="240" height="240"></canvas>
-    <p class="rarity" id="winRarity"></p>
-    <h2 id="winName"></h2>
-    <p class="muted desc" id="winDesc"></p>
-    <p class="price">market <b id="winPrice">0</b> sats</p>
-    <div class="row">
-      <button class="pill" id="winSell">Sell</button>
-      <button class="pill solid" id="winHodl">HODL 💎🙌</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast" aria-live="polite"></div>
-
-<script src="game.js"></script>
+<script>
+(function () {
+  var url = 'https://satoshi-catcher.pages.dev/claw/';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'ja' || q === 'en') url += (url.indexOf('?') < 0 ? '?' : '&') + 'lang=' + q;
+  } catch (e) { /* そのまま */ }
+  document.getElementById('go').href = url;
+  setTimeout(function () { location.replace(url); }, 1500);
+})();
+</script>
 </body>
 </html>
